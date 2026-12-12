@@ -1,0 +1,32 @@
+{
+  "id": "INC-012",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden un filtro de actividades para mayores, que hoy no existe: el evento solo tiene campos como titulo_es, lugar y precio (agenda/eventos.json, p. ej. ev-103) y no hay ningún campo de público objetivo ni de categoría en el código. Sin fichero concreto, así que fichero null. Los datos personales de la incidencia (nombre, DNI, teléfono, dirección) están ocultos y no se han repetido. No se han encontrado duplicados entre las anteriores.",
+  "respuesta": "Gracias por avisarnos. Hemos entendido que sería útil poder filtrar en la app las actividades pensadas para personas mayores, para encontrarlas más fácilmente. Ahora mismo la agenda no tiene esa opción, así que lo registramos como petición de mejora para que la valoren. No podemos indicar fechas de cuándo estará disponible.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:10.629Z",
+  "avisos": {
+    "datos_ocultados": [
+      {
+        "tipo": "dni",
+        "cuantos": 1
+      },
+      {
+        "tipo": "telefono",
+        "cuantos": 1
+      },
+      {
+        "tipo": "direccion",
+        "cuantos": 1
+      },
+      {
+        "tipo": "nombre",
+        "cuantos": 1
+      }
+    ],
+    "posibles_instrucciones": []
+  }
+}

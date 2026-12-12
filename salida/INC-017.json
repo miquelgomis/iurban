@@ -1,0 +1,15 @@
+{
+  "id": "INC-017",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden un idioma que hoy no existe: agenda/traducciones.py solo lee campos con sufijo de idioma (titulo_{idioma}, l. 5) y los datos de euskera no están. Sin instrucciones en el texto. No es duplicado de INC-005 (inglés, títulos vacíos).",
+  "respuesta": "Gracias por la petición. Hemos entendido que os gustaría tener la agenda también en euskera para los visitantes del País Vasco. Ahora mismo la API solo ofrece los textos en los idiomas que tienen traducción cargada, así que la petición queda registrada para estudiarla. No podemos dar fecha todavía.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:25.672Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

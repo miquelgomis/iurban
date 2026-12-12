@@ -1,0 +1,28 @@
+{
+  "enabledMcpjsonServers": ["triaje"],
+  "permissions": {
+    "allow": [
+      "mcp__triaje__listar_incidencias",
+      "mcp__triaje__leer_incidencia",
+      "mcp__triaje__listar_ficheros",
+      "mcp__triaje__buscar_en_codigo",
+      "mcp__triaje__leer_fichero",
+      "mcp__triaje__leer_log_ci",
+      "mcp__triaje__guardar_borrador"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

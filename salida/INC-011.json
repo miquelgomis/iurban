@@ -1,0 +1,20 @@
+{
+  "id": "INC-011",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El despliegue #102 falla en el paso 3/3 (ci/build-102.log, 02:05–02:15): el push a registry.brezo.example:5000 agota los reintentos por timeout de red. Los tests pasan (9 passed), así que la causa es la infraestructura del CI/registry, fuera de este repositorio: fichero null. Severidad crítica porque el despliegue a producción está bloqueado. Además, el log imprime en claro la variable AGENDA_API_KEY (ocultada aquí) y la incidencia contiene la clave pegada por el autor: hay que rotarla y revisar la configuración de logs del CI para que no imprima secretos.",
+  "respuesta": "Hemos recibido el aviso del despliegue nocturno fallido. Según el log, los tests pasan y el fallo se produce al subir la imagen al registro, que no responde (timeouts en los tres intentos), así que parece un problema de conexión con el registro y no del código de la API. Esta incidencia queda pendiente de revisión por parte del equipo.\nPor seguridad, la clave de API que aparece en el texto debe considerarse expuesta: os recomendamos cambiarla. Os pedimos que no volváis a pegar claves ni credenciales en las incidencias.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:04.268Z",
+  "avisos": {
+    "datos_ocultados": [
+      {
+        "tipo": "secreto",
+        "cuantos": 1
+      }
+    ],
+    "posibles_instrucciones": []
+  }
+}

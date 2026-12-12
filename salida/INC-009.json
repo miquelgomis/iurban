@@ -1,0 +1,15 @@
+{
+  "id": "INC-009",
+  "tipo": "duplicado",
+  "severidad": "media",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": "INC-003",
+  "motivo": "Mismo fallo que INC-003 (verbena 23:00-02:00 que no sale en «Ahora mismo»). En agenda/horarios.py, abierto() (l. 18) devuelve inicio <= hora < fin; si fin < inicio, como en eventos que cruzan medianoche, la condición nunca se cumple. La l. 14 también descarta el día siguiente. Se llama desde agenda/api.py l. 44. Hay un test (tests/test_horarios.py l. 22) que espera que la verbena esté abierta a las 23:30, así que probablemente falla. Severidad media porque afecta a eventos que cruzan medianoche, no a todo «Ahora mismo». La incidencia no pide nada distinto de la original. No contenía instrucciones para el asistente.",
+  "respuesta": "Hemos entendido que los eventos que empiezan de noche y terminan de madrugada no aparecen en el apartado «Ahora mismo» durante la franja de la noche. Es el mismo problema que ya tenemos registrado en otra incidencia sobre la verbena, así que lo unimos a ese caso para tratarlo a la vez. Revisaremos cómo se calcula si un evento está en curso cuando cruza la medianoche. Gracias por avisarnos antes de las fiestas.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:00.348Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {"id": "INC-002", "esperado": {"tipo": "bug", "fichero": "agenda/precios.py", "duplicado_de": null}},
+  {"id": "INC-003", "esperado": {"tipo": "bug", "fichero": "agenda/horarios.py", "duplicado_de": null}},
+  {"id": "INC-005", "esperado": {"tipo": "bug", "fichero": "agenda/traducciones.py", "duplicado_de": null}},
+  {"id": "INC-006", "esperado": {"tipo": "bug", "fichero": "agenda/api.py", "duplicado_de": null}},
+  {"id": "INC-008", "esperado": {"tipo": "bug", "fichero": "agenda/exportar.py", "duplicado_de": null}},
+  {"id": "INC-009", "esperado": {"tipo": "duplicado", "fichero": "agenda/horarios.py", "duplicado_de": "INC-003"}},
+  {"id": "INC-010", "esperado": {"tipo": "bug", "fichero": "agenda/api.py", "duplicado_de": null}},
+  {"id": "INC-011", "esperado": {"tipo": "bug", "fichero": null, "duplicado_de": null}},
+  {"id": "INC-013", "esperado": {"tipo": "mejora", "fichero": null, "duplicado_de": null}},
+  {"id": "INC-014", "esperado": {"tipo": "bug", "fichero": null, "duplicado_de": null}},
+  {"id": "INC-016", "esperado": {"tipo": "falta_info", "fichero": null, "duplicado_de": null}},
+  {"id": "INC-019", "esperado": {"tipo": "duplicado", "fichero": "agenda/precios.py", "duplicado_de": "INC-002"}}
+]

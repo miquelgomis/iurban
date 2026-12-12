@@ -1,0 +1,15 @@
+{
+  "id": "INC-014",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El autor cita agenda/notificaciones.py, que no existe en el repositorio (listar_ficheros). Buscar «notificaciones», «push» y «favorito» no devuelve nada en el código. El envío de notificaciones (y el doble envío al crear y al editar) debe estar en otro servicio fuera de este repo, así que fichero queda en null. Severidad media: es un fallo molesto para los vecinos, sin pérdida de datos. No hay incidencias anteriores sobre lo mismo.",
+  "respuesta": "Hemos entendido que a los vecinos les llega dos veces el aviso de los eventos favoritos, tanto al crear el evento como al editarlo. Hemos revisado el código de la API de agenda y el módulo de notificaciones que citáis no está en este repositorio, así que el envío de avisos no se puede revisar desde aquí. Hemos dejado la incidencia registrada para que la revise el equipo responsable de las notificaciones. Si podéis indicarnos en qué servicio o aplicación se generan los avisos, nos ayudaría a derivarla.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:16.103Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "INC-004",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden un formato de imagen nuevo (WebP) que hoy no existe: no hay ningún campo de imagen ni código relacionado (búsquedas de «imagen», «foto» y «webp» sin resultados). Es una mejora; no hay un fichero concreto que cambiar. No contenía instrucciones para el asistente.",
+  "respuesta": "Gracias por la propuesta. Hemos entendido que os gustaría que la API sirviera las imágenes de los eventos en formato WebP para que la web cargue más rápido. Ahora mismo la API no gestiona imágenes de eventos, así que lo registramos como mejora pendiente para estudiarla. Os avisaremos si se incorpora.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:39.833Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

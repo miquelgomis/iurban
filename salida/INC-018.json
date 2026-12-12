@@ -1,0 +1,15 @@
+{
+  "id": "INC-018",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "a_ics() (agenda/exportar.py, líneas 11-22) construye el VEVENT sin línea LOCATION, aunque el evento sí tiene el campo lugar (se devuelve en _ficha, agenda/api.py línea 23). Para revisar: en la misma función, DTSTART/DTEND se fuerzan a UTC con tzinfo=utc (línea 7) sobre horas locales; eso puede explicar INC-008 (hora desplazada), no esta incidencia.",
+  "respuesta": "Gracias por el aviso. Hemos comprobado que el fichero .ics de /eventos/{id}.ics no incluye la ubicación del evento, aunque el JSON sí la trae. Lo hemos localizado en la generación del calendario y queda pendiente de corrección. No podemos dar una fecha concreta, pero os avisaremos cuando esté resuelto.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:31.433Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

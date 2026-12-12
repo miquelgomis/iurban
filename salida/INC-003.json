@@ -1,0 +1,15 @@
+{
+  "id": "INC-003",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": null,
+  "motivo": "En agenda/horarios.py, abierto() compara inicio <= hora < fin (línea 18) sin contemplar que fin sea al día siguiente: con 23:00-02:00 la condición es siempre falsa, y la comprobación de fecha (línea 14) descarta además la madrugada del día siguiente. El test tests/test_horarios.py:22 (verbena_nocturna) falla en ci/build-101.log (\"1 failed\"; \"Paso 2/3 FALLIDO · no se despliega\"), así que el despliegue está bloqueado: por eso se clasifica como crítica. Es el mismo fallo que INC-009 (posterior), no al revés. Hay que tratar también los eventos que cruzan medianoche.",
+  "respuesta": "Hola, gracias por el aviso. Tienes razón: la verbena de Santa Lucía no aparece en «Ahora mismo» porque la app no sabe tratar los eventos que terminan después de medianoche. Ya lo hemos localizado y lo estamos revisando; mientras tanto, la verbena sigue visible en el resto de la agenda con su horario. No podemos dar fecha, pero te avisaremos cuando esté resuelto.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:29.996Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

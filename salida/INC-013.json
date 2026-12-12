@@ -1,0 +1,15 @@
+{
+  "id": "INC-013",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden una función que no existe: la API no tiene exportación a hoja de cálculo (búsqueda de «excel» sin resultados). El único módulo de exportación, agenda/exportar.py, solo genera un .ics de un evento suelto (función a_ics). Por tanto es una mejora, aunque la incidencia la titulen «BUG» y «error grave».",
+  "respuesta": "Hola, hemos entendido que necesitáis sacar la agenda del mes a un fichero Excel para enviarla al periódico local. Ahora mismo la API no tiene una exportación de ese tipo; solo permite descargar eventos sueltos en formato de calendario (.ics). Hemos registrado la petición como mejora para que la revise el equipo. Gracias por avisarnos.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:13.630Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

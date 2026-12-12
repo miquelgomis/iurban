@@ -1,0 +1,9 @@
+[
+  {"id": "ev-101", "municipio": "penarrota", "titulo_es": "Concierto de la banda municipal", "titulo_en": "Municipal band concert", "fecha": "2026-12-12", "inicio": "20:00", "fin": "21:30", "lugar": "Plaza de la Villa", "precio": "gratis"},
+  {"id": "ev-102", "municipio": "penarrota", "titulo_es": "Verbena de Santa Lucía", "titulo_en": "Saint Lucy street party", "fecha": "2026-12-13", "inicio": "23:00", "fin": "02:00", "lugar": "Paseo del Río", "precio": null},
+  {"id": "ev-103", "municipio": "penarrota", "titulo_es": "Taller de belenes para mayores", "fecha": "2026-12-15", "inicio": "10:00", "fin": "12:00", "lugar": "Centro cívico", "precio": "Gratuito"},
+  {"id": "ev-104", "municipio": "penarrota", "titulo_es": "Mercado navideño", "titulo_en": "Christmas market", "fecha": "2026-12-19", "todo_el_dia": true, "lugar": "Plaza de la Villa", "precio": 0},
+  {"id": "ev-201", "municipio": "sotoalbo", "titulo_es": "Ruta guiada por el castillo", "fecha": "2026-12-12", "inicio": "11:00", "fin": "13:00", "lugar": "Castillo de Sotoalbo", "precio": "5 €"},
+  {"id": "ev-202", "municipio": "sotoalbo", "titulo_es": "Concierto de villancicos", "titulo_en": "Carol concert", "fecha": "2026-12-20", "inicio": "19:00", "fin": "20:30", "lugar": "Iglesia de San Pedro", "precio": "3,50"},
+  {"id": "ev-301", "municipio": "villaclara", "titulo_es": "Cata de aceite nuevo", "titulo_en": "New olive oil tasting", "fecha": "2026-12-14", "inicio": "18:00", "fin": "19:30", "lugar": "Almazara La Vega", "precio": "12"}
+]

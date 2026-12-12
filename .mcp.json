@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "triaje": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/src/servidor.ts"]
+    }
+  }
+}

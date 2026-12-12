@@ -1,0 +1,15 @@
+{
+  "id": "INC-008",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En agenda/exportar.py, _marca() (línea 7) pone tzinfo=UTC a la hora local del evento y la escribe con sufijo Z; el móvil la convierte a hora de Madrid (UTC+1 en diciembre), por eso 20:00-21:30 aparece como 21:00-22:30. El test tests/test_exportar.py no comprueba las horas. Afecta a todos los .ics (/eventos/{id}.ics). No hay duplicados (INC-018 es sobre la ubicación, no la hora). El autor no menciona la zona horaria; no hace falta preguntar.",
+  "respuesta": "Gracias por avisarnos. Hemos revisado la exportación al calendario y el problema es que la hora del evento se guarda como si fuera UTC, así que el móvil la desplaza una hora. Lo hemos dejado registrado para que se corrija. Mientras tanto, las fichas de la agenda muestran la hora correcta; el desfase está solo en el archivo que se añade al calendario.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:53.429Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

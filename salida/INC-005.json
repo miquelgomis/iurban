@@ -1,0 +1,15 @@
+{
+  "id": "INC-005",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/traducciones.py",
+  "duplicado_de": null,
+  "motivo": "Con idioma=en, texto() (traducciones.py:5) devuelve evento.get(\"titulo_en\") sin fallback a titulo_es, y api.py:19 lo usa tal cual: si falta el campo, el título sale vacío. En agenda/eventos.json faltan titulo_en en ev-201 (Ruta guiada por el castillo, 12/12, la del autor) y en ev-103 (taller de belenes), que el autor no menciona. Afecta solo a esos eventos; la versión en español funciona. No hay duplicados entre INC-001 a INC-004.",
+  "respuesta": "Hello, thank you for reporting this. We have checked the code and found the cause: some events have no English title stored, and the app shows an empty title for them instead of using the Spanish one. The guided castle tour on 12 December is one of them. The Spanish version is not affected. Could you tell us if any other events look blank in English, so we can review them all?",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:46.702Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "INC-016",
+  "tipo": "falta_info",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "La incidencia tiene solo el título «no va» y la descripción está vacía, sin adjuntos ni avisos; no se puede saber qué falla ni dónde. No hay una causa identificable en el código, así que no se asigna fichero ni se busca duplicado por contenido. Severidad media por defecto, hasta que se aclare el impacto.",
+  "respuesta": "Gracias por avisarnos. Hemos recibido la incidencia, pero no llega ninguna descripción y no podemos saber qué no funciona. ¿Nos puedes indicar qué pantalla o sección de la agenda da problemas (por ejemplo, el panel, la app o un tótem), qué evento o municipio afecta y qué esperabas ver en su lugar? Con esos datos podremos revisarlo cuanto antes.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:20.880Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

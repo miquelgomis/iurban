@@ -1,0 +1,15 @@
+{
+  "id": "INC-019",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": "INC-002",
+  "motivo": "Mismo fallo que INC-002: un precio «Gratuito» no lo reconoce parse_precio (agenda/precios.py:11 solo trata «gratis»; línea 13 hace float() sobre «gratuito» y lanza excepción), y la ficha de detalle (agenda/api.py:24 vía _ficha, línea 59) falla. La misma excepción afecta también a listar (línea 37) para cualquier página que incluya ese evento. Severidad alta por ser un fallo general de la ficha/listado, no solo de ese evento; revisar que coincida con la severidad de INC-002.",
+  "respuesta": "Gracias por el aviso. Hemos localizado la causa: el sistema reconoce el precio «gratis» pero no «gratuito», y por eso la ficha no se carga. Ya está registrado junto con la incidencia anterior del taller de belenes, y lo está revisando el equipo. Os avisaremos cuando esté resuelto.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:39.431Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

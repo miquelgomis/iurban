@@ -1,0 +1,15 @@
+{
+  "id": "INC-001",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre cómo dar de alta un evento de varios días. En el código, cada evento tiene una sola fecha (agenda/api.py línea 20, «fecha»; agenda/eventos.json, campos fecha/inicio/fin) y no hay campo de fecha de fin, así que el código no contempla un rango de fechas. Cómo se da de alta en el panel no está en este repositorio: revisar con el equipo de producto antes de contestar.",
+  "respuesta": "Hola, hemos revisado su consulta sobre la exposición del 1 al 15 de diciembre. En la agenda cada evento se registra con una única fecha, y el código actual no tiene un campo de fecha de fin, así que no podemos confirmarle que se pueda dar de alta con un rango. Estamos revisando cómo se gestionan estos casos y le responderemos en cuanto lo tengamos claro. Mientras tanto, ¿podría decirnos si el panel le permite indicar un rango o solo una fecha?",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:30.673Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

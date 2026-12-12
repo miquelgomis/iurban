@@ -1,0 +1,22 @@
+# Material privado del proceso de selección (oferta, perfil, enunciado original): no se sube
+docs/
+
+# Sistema y dependencias
+.DS_Store
+node_modules/
+dist/
+
+# Python (por si se ejecutan los tests de agenda-api)
+__pycache__/
+.pytest_cache/
+
+# Ficheros locales
+.env
+.env.*
+*.log
+!datos/ci/*.log
+registro.log
+.claude/settings.local.json
+
+# Ejecuciones de la evaluación (el resumen de la última va en eval/ultima-evaluacion.json)
+eval/resultados/

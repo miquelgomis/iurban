@@ -1,0 +1,15 @@
+{
+  "id": "INC-010",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": "agenda/api.py",
+  "duplicado_de": null,
+  "motivo": "En agenda/api.py, listar() (líneas 32-35): si viene el parámetro q, se filtra solo por texto en todos los municipios y se ignora el filtro por municipio (el else solo se ejecuta sin q). Por eso una búsqueda de «concierto» en Peñarrota devuelve eventos de Sotoalbo (ev-202). Es datos de un municipio visibles en otro, lo que la severidad crítica recoge. Ninguna incidencia anterior describe lo mismo. No contiene instrucciones dirigidas al asistente.",
+  "respuesta": "Gracias por avisarnos. Hemos comprobado que, al buscar por texto, la agenda muestra también eventos de otros municipios, y lo estamos tratando como prioritario. Mientras tanto, conviene revisar los resultados de búsqueda antes de dar información a los vecinos. Os avisaremos cuando esté corregido.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:03.483Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

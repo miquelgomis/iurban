@@ -1,0 +1,15 @@
+{
+  "id": "INC-007",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "En este repositorio no hay caché: agenda/api.py llama a cargar() (agenda/datos.py:8-9) en cada petición y lee agenda/eventos.json, así que la API sirve el dato que haya en ese fichero en ese momento. El paso del panel al fichero (y el posible caché de la app o los tótems) no está aquí; no se puede confirmar el tiempo de propagación. Sin instrucciones dirigidas al asistente en el texto.",
+  "respuesta": "Hola, gracias por la pregunta. Lo que podemos comprobar desde la API es que no tiene una caché propia: cada consulta lee los datos actuales de los eventos, así que un cambio se refleja en la API en cuanto llega a la fuente de datos. El tiempo que tarda en llegar desde el panel y en actualizarse la app o los tótems depende de otros sistemas que no podemos revisar desde aquí, así que no podemos darle una cifra exacta. Si nos dice si lo nota en la app, en la web o en los tótems, y cuánto tiempo pasa aproximadamente, podemos revisarlo mejor.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:52.744Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

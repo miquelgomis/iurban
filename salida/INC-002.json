@@ -1,0 +1,15 @@
+{
+  "id": "INC-002",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": null,
+  "motivo": "parse_precio solo entiende «gratis» (agenda/precios.py:11); con «Gratuito» cae a float(\"gratuito\") en la línea 13, que lanza ValueError. _ficha lo llama para cada evento (agenda/api.py:24), así que la ficha de ev-103 (agenda/eventos.json:4, precio «Gratuito») da error. Revisar también que el listado de /eventos falla en cualquier página que incluya ev-103. INC-019 (posterior) describe el mismo fallo.",
+  "respuesta": "Hemos entendido que la ficha del taller de belenes para mayores (ev-103) da error al abrirla desde la app, mientras el resto de eventos se abre bien. Hemos localizado la causa: el sistema no reconoce el precio escrito como «Gratuito» en el panel. Está pendiente de corrección en nuestro lado; no hace falta que cambien nada en el panel mientras tanto. No podemos dar una fecha concreta, pero os avisaremos cuando esté resuelto.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T15:59:31.159Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

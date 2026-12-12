@@ -1,0 +1,15 @@
+{
+  "id": "INC-015",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El API no corta el título: agenda/api.py (línea 19) devuelve texto(e, \"titulo\", idioma) completo, y agenda/traducciones.py solo lee el campo. En eventos.json, ev-301 tiene titulo_es «Cata de aceite nuevo» sin truncar. El corte «Cata de aceite nu…» ocurre en el tótem, que es un cliente fuera de este repositorio (README.md, línea 4), así que la causa probablemente está en su maquetación. El texto dice «URGENTE» y «YA»; eso no cambia la severidad, que se ha fijado por el impacto (un tótem, con título legible en la API). El texto de la incidencia no contenía instrucciones.",
+  "respuesta": "Hola, gracias por avisarnos. Hemos comprobado que la API devuelve el título «Cata de aceite nuevo» completo, así que el corte se produce en el tótem de la oficina de turismo, que es un programa que no mantenemos desde este repositorio. Lo trasladamos al equipo responsable de ese tótem para que revise cómo se muestran los títulos largos. Si nos indicáis el modelo de pantalla o la versión del tótem, nos ayudará a localizarlo.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:29.502Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}

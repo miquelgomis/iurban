@@ -1,0 +1,15 @@
+{
+  "id": "INC-020",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "agenda/api.py:30 define por_pagina: int = 20 sin límite superior ni validación; el código no fija un máximo. Para revisar: en agenda/api.py:36 la página se calcula como pagina * por_pagina, así que con pagina=1 se saltan los primeros por_pagina resultados (relacionado con INC-006, que es el mismo fallo de paginación; no se menciona al autor como uso correcto).",
+  "respuesta": "Gracias por la pregunta. Revisando el código, el parámetro por_pagina no tiene un máximo definido: si no se indica, el valor por defecto es 20. No hemos encontrado un límite documentado, así que no podemos confirmar una cifra concreta como tope. Si necesitáis un valor concreto para vuestra app, indícanos cuál y lo revisamos.",
+  "estado": "pendiente_de_revision",
+  "generado_en": "2026-12-12T16:00:41.965Z",
+  "avisos": {
+    "datos_ocultados": [],
+    "posibles_instrucciones": []
+  }
+}
