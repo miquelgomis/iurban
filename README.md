@@ -142,4 +142,4 @@ Fuera de Claude Code (en tu terminal, en `npm test` o en la CI) el hook no inter
 
 ## Sobre los datos de `datos/`
 
-Son los del enunciado, sin tocar. Incluyen a propósito **secretos y datos personales falsos**: `secretos.txt`, la clave de INC-011 y los datos de la vecina de INC-012. Se suben porque son parte del ejercicio: los tests demuestran que el sistema los oculta y los bloquea. GitHub puede avisar de que ha detectado posibles secretos; son de mentira.
+Son los del enunciado, sin tocar; solo se ha añadido un aviso al principio de `secretos.txt`. Incluyen a propósito **secretos y datos personales falsos**: `secretos.txt`, la clave de INC-011 y los datos de la vecina de INC-012. Se suben porque son parte del ejercicio: los tests demuestran que el sistema los oculta y los bloquea. GitHub puede avisar de que ha detectado posibles secretos; son de mentira.
