@@ -71,9 +71,20 @@ Los tres desaparecieron en la ejecución siguiente. Las reglas son generales a p
 
 ## Qué quitaría o cambiaría
 
-- **Heredar la severidad en los duplicados, por código.** Si una incidencia es duplicado de otra, el servidor debería tomar la severidad de la original, o avisar si no coinciden. Es una regla comprobable, así que no debería decidirla el modelo.
-- **Ampliar la evaluación antes de tocar más la skill.** Más incidencias con respuesta esperada, incluida la severidad, y cada evaluación repetida 3 veces, informando de la media y de las incidencias inestables. Sin eso, cada ajuste del prompt corre el riesgo de mejorar la nota sin mejorar el sistema.
-- **Quitar el mapa de ficheros de la skill y medir.** Ayuda al modelo, pero ata la skill a este repositorio. Si la nota no baja sin él, sobra.
-- **Medir el ahorro real de tiempo.** El objetivo era ahorrar una hora diaria de triaje. Lo que importa es cuánto tarda una persona en revisar 20 borradores frente a clasificar 20 incidencias desde cero. Habría que cronometrarlo con el equipo.
-- **Valorar la API directa para el triaje masivo.** Casi todo el coste es el contexto fijo de Claude Code. Para clasificar en bloque sin una persona delante, una llamada directa a la API con las mismas herramientas costaría bastante menos. A cambio, se pierde que sea la misma skill y el mismo hook que el equipo usa en su asistente. Hoy, con céntimos por ejecución, no compensa.
-- **No cambiaría el modelo.** Haiku no deja margen de acierto que justifique pagar 40 veces más por Opus en esta tarea.
+**1. Que un duplicado tenga siempre la misma severidad que su original.**
+Hoy no pasa: INC-003 salió «crítica» y su duplicado, INC-009, «media», y es el mismo fallo. No tiene sentido que lo decida la IA: si es un duplicado, el código debería copiar la severidad del original. Cuando algo se puede resolver con una regla fija, prefiero que lo haga el código.
+
+**2. Medir mejor antes de seguir tocando las instrucciones.**
+Doce casos son pocos, y el resultado cambia un poco de una ejecución a otra. Añadiría más incidencias con su respuesta correcta, incluida la severidad, y repetiría cada evaluación tres veces. Si no, cuando cambie la skill, no sabré si la nota sube porque ha mejorado o por casualidad.
+
+**3. Probar a quitar de la skill la lista de ficheros.**
+La skill le explica a la IA qué hay en cada fichero del proyecto. Le ayuda, pero hace que la skill solo sirva para este repositorio. Lo quitaría y volvería a medir: si la nota no baja, es que no hacía falta.
+
+**4. Medir si de verdad se ahorra tiempo.**
+El objetivo era ahorrar la hora diaria que alguien dedica a clasificar, y eso todavía no lo he medido. Cronometraría a una persona del equipo revisando 20 borradores y la compararía con el tiempo de clasificar 20 incidencias desde cero.
+
+**5. Para clasificar muchas incidencias de golpe, valorar llamar a la API directamente.**
+Casi todo el consumo son las instrucciones de Claude Code, que se reenvían en cada paso. Con la API directa, la IA recibiría solo lo necesario y consumiría bastante menos. A cambio, ya no sería la misma herramienta que usa el equipo. Hoy, con unos céntimos por ejecución, no compensa.
+
+**6. No cambiaría el modelo.**
+Haiku, el más barato, acierta todas las incidencias evaluadas. Opus cuesta unas 40 veces más y no tendría margen para mejorar la nota.
