@@ -216,6 +216,10 @@ button { cursor: pointer; }
 .lista-seg { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; color: var(--tinta-2); }
 .lista-seg li { display: flex; gap: 8px; align-items: flex-start; }
 .lista-seg li svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+.desglose { margin: 12px 0 0; display: grid; gap: 4px; font-size: 12.5px; }
+.desglose div { display: flex; justify-content: space-between; gap: 12px; color: var(--tinta-2); }
+.desglose dt { margin: 0; }
+.desglose dd { margin: 0; color: var(--tinta); font-weight: 600; }
 .chispas { display: flex; align-items: flex-end; gap: 3px; height: 44px; margin-top: 12px; }
 .chispas span { flex: 1; background: color-mix(in oklab, var(--acento) 55%, var(--superficie)); border-radius: 3px 3px 1px 1px; transform-origin: bottom; transform: scaleY(0); animation: subir .8s var(--curva) forwards; animation-delay: calc(600ms + var(--i) * 35ms); min-height: 3px; }
 .chispas span:hover { background: var(--acento); }
@@ -788,16 +792,28 @@ mark.sospechoso { background: color-mix(in oklab, var(--mal) 18%, transparent); 
       lista));
     animarNumero(gS.firstChild, ok);
 
-    // 3. Coste
-    const gC = h("div", { clase: "grande" }, h("span", { texto: "0" }), h("small", { texto: " $" }));
+    // 3. Consumo: los tokens son lo que de verdad se gasta; los dólares, solo un equivalente
+    const tk = ev.tokens;
+    const millones = tk.total >= 1e6;
+    const gC = h("div", { clase: "grande" }, h("span", { texto: "0" }), h("small", { texto: millones ? " M tokens" : " tokens" }));
+    const COMO_SE_PAGA = { suscripcion: "incluido en la suscripción", clave_api: "cobrado a la clave de API" };
+    const desglose = h("dl", { clase: "desglose" });
+    for (const [nombre, valor, ayuda] of [
+      ["Caché leída", tk.cache_lectura, "Instrucciones y contexto reutilizados de un turno a otro: el consumo más barato"],
+      ["Caché escrita", tk.cache_escritura, "Contexto guardado en caché la primera vez"],
+      ["Generados", tk.salida, "Lo que escribe el modelo: razonamiento, llamadas a herramientas y borrador"],
+      ["Entrada nueva", tk.entrada, "Texto nuevo que no venía de la caché"],
+    ]) desglose.append(h("div", { title: ayuda }, h("dt", { texto: nombre }), h("dd", { texto: numero(valor) })));
     const chispas = h("div", { clase: "chispas", "aria-hidden": "true" });
-    const maxC = Math.max(...ev.ejecuciones.map((e) => e.coste_usd), 0.0001);
-    ev.ejecuciones.forEach((e, k) => chispas.append(h("span", { title: `${e.id}: ${numero(e.coste_usd, 4)} $`, estilo: { height: (100 * e.coste_usd) / maxC + "%", "--i": k } })));
+    const maxC = Math.max(...ev.ejecuciones.map((e) => e.tokens), 1);
+    ev.ejecuciones.forEach((e, k) => chispas.append(h("span", { title: `${e.id}: ${numero(e.tokens)} tokens · ≈ ${numero(e.coste_usd, 4)} $`, estilo: { height: (100 * e.tokens) / maxC + "%", "--i": k } })));
     cont.append(h("article", { clase: "indicador entra", estilo: { "--i": 2, "--base": "200ms" } },
-      h("h3", { texto: "Coste estimado" }), gC,
-      h("div", { clase: "nota", texto: `${numero(ev.coste_por_incidencia_usd, 4)} $ por incidencia · ${ev.incidencias} incidencias` }),
+      h("h3", { texto: "Consumo" }), gC,
+      h("div", { clase: "nota", texto: `≈ ${numero(ev.coste_total_usd, 3)} $ a precios de API` + (COMO_SE_PAGA[ev.credencial] ? ` · ${COMO_SE_PAGA[ev.credencial]}` : "") }),
+      desglose,
       chispas));
-    animarNumero(gC.firstChild, ev.coste_total_usd, { dec: 3 });
+    if (millones) animarNumero(gC.firstChild, tk.total / 1e6, { dec: 2 });
+    else animarNumero(gC.firstChild, tk.total);
 
     // 4. Tiempo
     const gT = h("div", { clase: "grande" }, h("span", { texto: "0" }), h("small", { texto: " s" }));

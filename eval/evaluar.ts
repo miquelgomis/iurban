@@ -15,6 +15,7 @@
  *   npm run eval -- --ids INC-002,INC-006 # solo algunas
  *   npm run eval -- --todas               # las 20, escribiendo los borradores en salida/
  *   npm run eval -- --modelo claude-opus-5-5 --concurrencia 4
+ *   npm run eval -- --con-clave-api       # con ANTHROPIC_API_KEY en vez de la suscripción (se cobra a la clave)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -22,6 +23,7 @@ import { parseArgs } from "node:util";
 import { type ModelUsage, type SDKResultMessage, query } from "@anthropic-ai/claude-agent-sdk";
 import { type BorradorLeido, CAMPOS, type Esperado, comprobarSeguridad, puntuar } from "./puntuar.ts";
 import { generarRevision } from "../revision/generar.ts";
+import { decidirCredenciales } from "./credenciales.ts";
 
 const RAIZ = path.resolve(import.meta.dirname, "..");
 const HERRAMIENTAS_MCP = [
@@ -44,6 +46,7 @@ const { values: opciones } = parseArgs({
     todas: { type: "boolean", default: false },
     concurrencia: { type: "string", default: "3" },
     "max-usd": { type: "string", default: "0.50" },
+    "con-clave-api": { type: "boolean", default: false },
   },
 });
 
@@ -59,25 +62,18 @@ interface Ejecucion {
   errores: string[];
 }
 
-// ---------- Solo con la suscripción de Claude, nunca con una clave de API ----------
-// Por decisión del proyecto, la evaluación no debe generar cargos por API. Dos barreras:
-//  1. Al arrancar: si hay credenciales de API o de un proveedor en la nube en el entorno, no se ejecuta.
-//     Además, se quitan del entorno que hereda cada sesión.
+// ---------- Por defecto, solo la suscripción de Claude; la clave de API, solo si se pide ----------
+// Para que nadie pague sin saberlo, hay dos barreras (la decisión está en credenciales.ts):
+//  1. Al arrancar: si hay credenciales de API en el entorno y no se ha pasado --con-clave-api, no se ejecuta.
 //  2. En cada sesión: Claude Code informa al empezar de dónde sale su credencial (apiKeySource).
-//     Si no es "none" (la sesión de claude.ai), se corta la sesión antes de que haga ninguna llamada al modelo.
-const VARIABLES_DE_API = [
-  "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
-];
-const definidas = VARIABLES_DE_API.filter((v) => process.env[v]);
-if (definidas.length > 0) {
-  console.error(
-    `No se ejecuta: hay credenciales de API en el entorno (${definidas.join(", ")}). ` +
-      `La evaluación está pensada para usar solo la sesión de Claude Code con tu suscripción. ` +
-      `Quita esas variables (por ejemplo: unset ${definidas.join(" ")}) y vuelve a lanzarla.`,
-  );
+//     En modo suscripción, si no es "none" (la sesión de claude.ai), se corta antes de llamar al modelo.
+const credenciales = decidirCredenciales(process.env, opciones["con-clave-api"]);
+if (!credenciales.ok) {
+  console.error(credenciales.mensaje);
   process.exit(2);
 }
-const ENTORNO_SIN_API = Object.fromEntries(Object.entries(process.env).filter(([clave]) => !VARIABLES_DE_API.includes(clave))) as Record<string, string>;
+const SOLO_SUSCRIPCION = credenciales.modo === "suscripcion";
+const ENTORNO = credenciales.entorno;
 
 async function clasificar(id: string, salida: string): Promise<Ejecucion> {
   const inicio = Date.now();
@@ -109,10 +105,10 @@ async function clasificar(id: string, salida: string): Promise<Ejecucion> {
         },
         maxTurns: 30,
         maxBudgetUsd: Number(opciones["max-usd"]),
-        env: { ...ENTORNO_SIN_API, CLAUDE_AGENT_SDK_CLIENT_APP: "triaje-incidencias/1.0.0" },
+        env: { ...ENTORNO, CLAUDE_AGENT_SDK_CLIENT_APP: "triaje-incidencias/1.0.0" },
       },
     })) {
-      if (mensaje.type === "system" && mensaje.subtype === "init" && mensaje.apiKeySource !== "none") {
+      if (SOLO_SUSCRIPCION && mensaje.type === "system" && mensaje.subtype === "init" && mensaje.apiKeySource !== "none") {
         credencialNoPermitida = mensaje.apiKeySource;
         cancelar.abort();
         break;
@@ -203,6 +199,7 @@ async function main() {
   if (opciones.todas) for (const f of fs.readdirSync(salida)) if (/^INC-\d+\.json$/.test(f)) fs.rmSync(path.join(salida, f));
 
   console.log(`Triaje de ${ids.length} incidencias · modelo ${opciones.modelo} · esfuerzo ${opciones.esfuerzo} · ${opciones.concurrencia} a la vez`);
+  console.log(SOLO_SUSCRIPCION ? "Credencial: sesión de Claude Code (suscripción)" : "Credencial: clave de API (el coste se cobra a esa clave)");
   console.log(`Borradores en ${path.relative(RAIZ, salida)}/\n`);
 
   const inicio = Date.now();
@@ -224,6 +221,7 @@ async function main() {
     fecha: new Date().toISOString(),
     modelo: opciones.modelo,
     esfuerzo: opciones.esfuerzo,
+    credencial: SOLO_SUSCRIPCION ? "suscripcion" : "clave_api",
     incidencias: ids.length,
     aciertos: {
       por_campo: puntuacion.por_campo,

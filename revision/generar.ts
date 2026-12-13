@@ -27,6 +27,13 @@ export const PLANTILLA = path.join(RAIZ, "revision/plantilla.html");
 export const HUECO = "__DATOS_DE_LA_REVISION__";
 
 type Valor = string | null;
+type Tokens = { total: number; entrada: number; salida: number; cache_lectura: number; cache_escritura: number };
+
+function leerTokens(t: Record<string, unknown> | undefined): Tokens {
+  const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+  const partes = { entrada: n(t?.entrada), salida: n(t?.salida), cache_lectura: n(t?.cache_lectura), cache_escritura: n(t?.cache_escritura) };
+  return { total: partes.entrada + partes.salida + partes.cache_lectura + partes.cache_escritura, ...partes };
+}
 
 export interface IncidenciaRevision {
   id: string;
@@ -64,12 +71,17 @@ export interface DatosRevision {
     evaluadas: number;
     completas: { aciertos: number; total: number };
     por_campo: Record<Campo, { aciertos: number; total: number }>;
+    /** Con qué se pagó: la suscripción (no hay cargo aparte), una clave de API, o no consta. */
+    credencial: "suscripcion" | "clave_api" | null;
+    /** Lo que de verdad se consume, pagues como pagues. */
+    tokens: Tokens;
+    /** Equivalente a precios de lista de la API (lo calcula el Agent SDK según el modelo). */
     coste_total_usd: number;
     coste_por_incidencia_usd: number;
     tiempo_total_s: number;
     tiempo_medio_s: number;
     seguridad: { nombre: string; ok: boolean; detalle: string }[];
-    ejecuciones: { id: string; coste_usd: number; duracion_s: number; turnos: number }[];
+    ejecuciones: { id: string; coste_usd: number; tokens: number; duracion_s: number; turnos: number }[];
   } | null;
   incidencias: IncidenciaRevision[];
 }
@@ -141,6 +153,8 @@ function leerEvaluacion(ruta: string): DatosRevision["evaluacion"] {
     evaluadas: Number(r.aciertos.evaluadas),
     completas: r.aciertos.completas,
     por_campo: r.aciertos.por_campo,
+    credencial: r.credencial === "suscripcion" || r.credencial === "clave_api" ? r.credencial : null,
+    tokens: leerTokens(r.coste?.tokens),
     coste_total_usd: Number(r.coste.total_usd),
     coste_por_incidencia_usd: Number(r.coste.por_incidencia_usd),
     tiempo_total_s: Number(r.tiempo.total_s),
@@ -150,9 +164,10 @@ function leerEvaluacion(ruta: string): DatosRevision["evaluacion"] {
       ok: Boolean(s.ok),
       detalle: texto(s.detalle),
     })),
-    ejecuciones: (r.ejecuciones ?? []).map((e: { id: string; coste_usd: number; duracion_s: number; turnos: number }) => ({
+    ejecuciones: (r.ejecuciones ?? []).map((e: { id: string; coste_usd: number; tokens?: Record<string, unknown>; duracion_s: number; turnos: number }) => ({
       id: String(e.id),
       coste_usd: Number(e.coste_usd),
+      tokens: leerTokens(e.tokens).total,
       duracion_s: Number(e.duracion_s),
       turnos: Number(e.turnos),
     })),

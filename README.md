@@ -7,7 +7,7 @@ Se compone de:
 - **Un servidor MCP** (TypeScript): herramientas para leer incidencias, código y logs del CI, y una sola de escritura, `guardar_borrador`. El servidor oculta secretos y datos personales antes de que lleguen al modelo, y valida cada borrador antes de guardarlo.
 - **Una skill de Claude Code** (`/triaje`), con los criterios de clasificación.
 - **Un hook** que impide que un secreto o un dato personal salga del flujo por un camino que el servidor no ve.
-- **Una evaluación sin intervención**, que mide aciertos, coste y tiempo, y **75 tests** que pasan sin red ni clave.
+- **Una evaluación sin intervención**, que mide aciertos, coste y tiempo, y **81 tests** que pasan sin red ni clave.
 - **Una página de revisión** (`revision/index.html`) donde una persona aprueba, corrige o descarta cada borrador.
 
 | Documento | Qué cuenta |
@@ -28,7 +28,7 @@ Se compone de:
 git clone <url-del-repositorio> triaje-incidencias
 cd triaje-incidencias
 npm install
-npm test          # 75 tests, sin red ni clave, en menos de un segundo
+npm test          # 81 tests, sin red ni clave, en menos de un segundo
 ```
 
 No hay paso de compilación: Node 22.18+ ejecuta TypeScript directamente.
@@ -81,6 +81,7 @@ npm run eval                        # las 12 incidencias de datos/evaluacion.jso
 npm run eval -- --ids INC-002,INC-006
 npm run eval -- --todas             # las 20, y escribe los borradores en salida/
 npm run eval -- --modelo claude-opus-5-5
+npm run eval -- --con-clave-api     # con una clave de API en vez de la suscripción
 ```
 
 Cada incidencia se clasifica en una sesión nueva de Claude Code, lanzada con el Agent SDK, que solo tiene la skill, las herramientas del servidor y el hook del proyecto. Lo que no está permitido de antemano se deniega sin preguntar.
@@ -92,7 +93,14 @@ Al terminar, el script muestra:
 
 El resumen se guarda en `eval/ultima-evaluacion.json`, y el detalle de cada ejecución en `eval/resultados/`, que no se sube al repositorio. Por defecto usa `claude-haiku-5-5`: la evaluación completa cuesta unos 5 céntimos de dólar a precios de API.
 
-**Usa solo la sesión de Claude Code (la suscripción), nunca una clave de API.** Si hay `ANTHROPIC_API_KEY` u otra credencial de API en el entorno, el script no arranca. Si una sesión intentara usar una clave, se corta antes de hacer ninguna llamada. El coste que muestra es una estimación a precios de lista, no un cargo.
+**Por defecto usa solo la sesión de Claude Code (la suscripción), para que nadie pague sin saberlo.** Si hay `ANTHROPIC_API_KEY` u otra credencial de API en el entorno, el script no arranca y explica cómo seguir. Si una sesión intentara usar una clave, se corta antes de hacer ninguna llamada. En este modo, el coste que muestra es una estimación a precios de lista, no un cargo.
+
+**Si no tienes suscripción**, usa tu clave de forma explícita. La evaluación se cobra a esa clave: son céntimos, con un tope de 0,50 $ por incidencia.
+
+```bash
+export ANTHROPIC_API_KEY=tu-clave
+npm run eval -- --con-clave-api
+```
 
 ## Estructura
 
@@ -110,11 +118,12 @@ mcp/src/
 eval/
   evaluar.ts        evaluación sin intervención (Agent SDK)
   puntuar.ts        la métrica, con sus propios tests
+  credenciales.ts   suscripción por defecto; clave de API solo con --con-clave-api
 revision/
   plantilla.html    diseño fijo de la página de revisión, con un único hueco para los datos
   generar.ts        rellena la plantilla (npm run revision)
   index.html        la página generada
-tests/              servidor, seguridad, borrador, hook, métrica y página de revisión
+tests/              servidor, seguridad, borrador, hook, métrica, credenciales y página de revisión
 datos/              lo que entregó el enunciado: agenda-api, incidencias, logs del CI y evaluación
 salida/             borradores de la última ejecución
 ```

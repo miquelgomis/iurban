@@ -2,6 +2,7 @@
   "fecha": "2026-12-12T16:00:44.512Z",
   "modelo": "claude-haiku-5-5",
   "esfuerzo": "medium",
+  "credencial": "suscripcion",
   "incidencias": 20,
   "aciertos": {
     "por_campo": {

@@ -51,7 +51,8 @@ Cuatro hábitos, que aparecen en cada sección:
 **Lo que decidí:**
 
 - **El Agent SDK como dependencia del proyecto, en lugar de instalar la CLI de forma global.** La instalación global falló por permisos del sistema. Además, así `npm install` deja la evaluación lista para cualquier compañero.
-- **El script se niega a ejecutarse si hay una clave de API en el entorno.** Además, corta cualquier sesión cuya credencial no sea la de la suscripción. Lo comprobamos lanzándolo con una clave falsa.
+- **Por defecto, el script se niega a ejecutarse si hay una clave de API en el entorno.** Además, corta cualquier sesión cuya credencial no sea la de la suscripción. Lo comprobamos lanzándolo con una clave falsa.
+- **Al repasar el proyecto vi un hueco en esa decisión:** quien no tenga suscripción no podría lanzar la evaluación, y el enunciado contempla usar una clave propia. Lo resolví con un permiso explícito, `--con-clave-api`: la opción segura sigue siendo la que viene por defecto, y pagar exige pedirlo.
 - **Haiku 5.5 para la evaluación.** Una prueba con Opus 5.5 estimó 0,15 $ por incidencia, frente a menos de 0,005 $ con Haiku. Con Haiku, la evaluación completa cuesta céntimos, como pide el enunciado.
 - **La métrica, en un módulo aparte y con sus propios tests.** Por ejemplo, una incidencia sin borrador cuenta como fallo; no se omite.
 
@@ -84,6 +85,6 @@ Las dos últimas se resolvieron con reglas generales en la skill, sin escribir l
 - **Python para el servidor.** Lo leo, pero no lo escribo a nivel profesional, y no hacía falta ejecutar `agenda-api`.
 - **Instalar la CLI de Claude Code de forma global.** Falló por permisos. El Agent SDK como dependencia del proyecto lo resuelve mejor para todo el equipo.
 - **Opus 5.5 para la evaluación.** Cuesta unas 40 veces más, y la nota de Haiku no deja margen que lo justifique.
-- **Pagar la evaluación con una clave de API.** Se usa solo la suscripción, y el script lo garantiza.
+- **Pagar la evaluación con una clave de API por defecto.** Por defecto se usa la suscripción, y el script lo garantiza. La clave solo se usa si se pide expresamente.
 - **Que la IA generara la página de revisión en cada ejecución.** Saldría distinta cada vez y no se podría probar.
 - **Subir la nota escribiendo en la skill las respuestas de la evaluación.** Mejoraría el número sin mejorar el sistema.

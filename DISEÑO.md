@@ -45,7 +45,7 @@ Las herramientas, sus parámetros y sus errores están escritos para el modelo, 
 | **Respuestas engañosas al autor** | Presentar un bug como la forma correcta de uso | Regla explícita en la skill, surgida de la evaluación (ver MEDIDA.md). |
 | **El modelo no responde siempre igual** | La misma incidencia acertada en una ejecución y fallada en otra | Revisión humana obligatoria y medición repetida (ver MEDIDA.md). |
 | **El hook se rompe** | Un error de código en el hook | Falla cerrado: bloquea todo. El README explica cómo desactivarlo un momento. |
-| **Gasto descontrolado o cargos por API** | Un bucle del agente o una clave en el entorno | Tope de 0,50 $ y de 30 turnos por incidencia. El script de evaluación se niega a usar una clave de API y corta cualquier sesión que no use la suscripción. |
+| **Gasto descontrolado o cargos por API** | Un bucle del agente o una clave en el entorno | Tope de 0,50 $ y de 30 turnos por incidencia. Por defecto, el script de evaluación no arranca si hay una clave de API en el entorno, y corta cualquier sesión que no use la suscripción. Usar una clave exige pedirlo expresamente con `--con-clave-api`. |
 
 ### Límites conocidos
 
