@@ -25,8 +25,8 @@ Se compone de:
 **Necesitas:** Node.js 22.18 o superior (`node --version`) y Claude Code con la sesión iniciada (la extensión de VS Code o la CLI).
 
 ```bash
-git clone <url-del-repositorio> triaje-incidencias
-cd triaje-incidencias
+git clone https://github.com/miquelgomis/iurban.git
+cd iurban
 npm install
 npm test          # 81 tests, sin red ni clave, en menos de un segundo
 ```
